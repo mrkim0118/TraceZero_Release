@@ -68,30 +68,6 @@ TraceZero는 일반 삭제보다 훨씬 강력하지만, 어떤 프로그램도 
 - 정리하지 않는 곳: 탐색기 썸네일 캐시(`thumbcache_*.db`, 탐색기가 잠그고 있으므로 디스크 정리 > 미리 보기 사진 사용), Windows 검색 색인, `$LogFile`, pagefile, hiberfil.
 - 드라이브가 가득 찬 상태에서 폴더 목록이 더 커질 수 없으면 MFT 빈 칸 덮어쓰기가 일찍 끝날 수 있습니다.
 
-## 소스에서 빌드
-
-.NET 8 SDK가 필요합니다.
-
-### 빌드
-
-```powershell
-dotnet run --project TraceZero.csproj
-```
-
-### 테스트
-
-```powershell
-dotnet test tests\TraceZero.Tests
-```
-
-### 배포
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Build-Installer.ps1
-```
-
-이 스크립트는 앱을 `artifacts\publish`에 게시하고(.NET 런타임 미포함, PDB 제외) `CN=Manggdy` 인증서로 서명한 뒤, [Inno Setup 6](https://jrsoftware.org/isinfo.php)로 `artifacts\installer\TraceZero-Setup-<버전>.exe`를 만듭니다. 버전은 `TraceZero.csproj`의 `<Version>`을 씁니다. 설치 파일은 `C:\Program Files\TraceZero`에 설치되며, .NET 8 Desktop Runtime이 없으면 함께 설치합니다. 인증서 없이 빌드하려면 `-NoSign`을 붙입니다.
-
 ## 프로젝트 구조
 
 | 경로 | 내용 |

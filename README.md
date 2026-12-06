@@ -68,30 +68,6 @@ TraceZero improves greatly on normal deletion, but no app can promise a strict f
 - Not cleaned: Explorer thumbnail cache (`thumbcache_*.db`, locked by Explorer; use Disk Cleanup > Thumbnails), the Windows Search index, `$LogFile`, pagefile and hiberfil.
 - The free-space MFT pass stops early if a directory index cannot grow while the drive is full.
 
-## Build from Source
-
-Requires the .NET 8 SDK.
-
-### Build
-
-```powershell
-dotnet run --project TraceZero.csproj
-```
-
-### Test
-
-```powershell
-dotnet test tests\TraceZero.Tests
-```
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Build-Installer.ps1
-```
-
-The script publishes the app (framework-dependent, without PDB files) to `artifacts\publish`, signs it with the `CN=Manggdy` certificate, and builds `artifacts\installer\TraceZero-Setup-<version>.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php). The version comes from `<Version>` in `TraceZero.csproj`. The installer installs to `C:\Program Files\TraceZero` and installs the .NET 8 Desktop Runtime when it is missing. Pass `-NoSign` to build without a certificate.
-
 ## Project Layout
 
 | Path | Contents |
